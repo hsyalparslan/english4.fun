@@ -505,7 +505,7 @@ const CARDS=[
  {title:"Can It Fly?",tr:"Kim uçabilir, kim uçamaz?",type:"game",grades:[4],color:"#A9D3FF",art:"fly",url:"#can-it-fly"},
  {title:"Monday Drum",tr:"Haftanın günlerini çal.",type:"song",grades:[3,4],color:"#FFC62B",art:"drum",url:"#monday-drum"},
  {title:"The Moon Is Hungry",tr:"Ay dede bir kurabiye istiyor.",type:"story",grades:[3,4],color:"#8C9BF5",art:"moon",url:"#hungry-moon"},
- {title:"What Time Is It, Fox?",tr:"Saati sor, tilkiyi yakala.",type:"game",grades:[3,4],color:"#A5EBBE",art:"fox",url:"#fox-time"},
+ {title:"What Time Is It, Fox?",tr:"Saati sor, tilkiyi yakala.",type:"game",grades:[2,3,4],color:"#A5EBBE",art:"fox",url:"#fox-time"},
  {title:"Colour Phil",tr:"Phil bugün ne renk olsun?",type:"make",grades:[2],color:"#FFF3D6",art:"crayon",url:"#colour-phil"},
  {title:"Weather Wheel",tr:"Çarkı yap, havayı söyle.",type:"make",grades:[3,4],color:"#FFA6C9",art:"weather",url:"#weather"}
 ];
@@ -887,10 +887,10 @@ APPS["can-it-fly"]=g=>g.begin({en:"Can it? Say yes or no!",tr:"Yapabilir mi, yap
 const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];
 const timeText=(h,m)=>m===0?`${NUM[h%12]} o’clock`:m===30?`half past ${NUM[h%12]}`:m===15?`quarter past ${NUM[h%12]}`:`quarter to ${NUM[(h+1)%12]}`;
 const foxClock=(h,m)=>{const hh=(h%12+m/60)*30,mm=m*6;return `<svg class="fclock" viewBox="0 0 300 290" role="img" aria-label="A clock with a fox face"><path d="M52 104L34 6l98 52zM248 104l18-98-98 52z" fill="#F06A1E" stroke="#F06A1E" stroke-width="8" stroke-linejoin="round"/><path d="M64 74l-9-40 38 22zM236 74l9-40-38 22z" fill="${I}"/><circle cx="150" cy="158" r="128" fill="url(#gFox)"/><circle cx="150" cy="158" r="108" fill="#B8480C" opacity=".55"/><circle cx="150" cy="160" r="105" fill="#fff"/><path d="M52 118q20-56 78-74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".6"/><g opacity=".32"><circle cx="112" cy="132" r="9" fill="${I}"/><circle cx="188" cy="132" r="9" fill="${I}"/><path d="M122 192q14 14 28 0 14 14 28 0" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/></g>${NUM.map((_,i)=>{const n=i||12,r=i*Math.PI/6;return `<text x="${150+Math.sin(r)*86}" y="${167-Math.cos(r)*86}" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="26" fill="${I}">${n}</text>`}).join("")}<path d="M150 158V108" stroke="#FF5A4E" stroke-width="14" stroke-linecap="round" transform="rotate(${hh} 150 158)"/><path d="M150 158V88" stroke="#2F55D4" stroke-width="9" stroke-linecap="round" transform="rotate(${mm} 150 158)"/><circle cx="150" cy="158" r="13" fill="${I}"/></svg>`};
-APPS["fox-time"]=g=>g.begin({en:"Tell the time and catch the fox!",tr:"Doğru saati söyle, Phil tilkiye yaklaşsın. Yanlışta geri gider!",levels:["Easy: o’clock, half past","Hard: quarter past, quarter to"]},lv=>{
- let pos=0,miss=0,prev="";const GOAL=7,ms=lv?[15,45,15,45,0,30]:[0,30];sc.innerHTML="";
- const round=()=>{let h,m,t;do{h=1+Math.floor(Math.random()*12);m=ms[Math.floor(Math.random()*ms.length)];t=timeText(h,m)}while(t===prev);prev=t;
-  const alt=mix([timeText(h,ms.find(x=>x!==m)),timeText(h%12+1,m),timeText((h+10)%12+1,m),timeText(h%12+1,ms.find(x=>x!==m))].filter(x=>x!==t)).slice(0,2),o=mix([t].concat(alt)).map(x=>({t:x}));
+APPS["fox-time"]=g=>g.begin({en:"Tell the time and catch the fox!",tr:"Doğru saati söyle, Phil tilkiye yaklaşsın. Yanlışta geri gider!",levels:["Only o’clock","O’clock and half past","Quarter past and quarter to"]},lv=>{
+ let pos=0,miss=0,prev="";const GOAL=7,ms=[[0],[0,30],[15,45,15,45,0,30]][lv];let hrs=[];sc.innerHTML="";
+ const round=()=>{let h,m,t;do{if(!hrs.length)hrs=mix([1,2,3,4,5,6,7,8,9,10,11,12]);h=lv?1+Math.floor(Math.random()*12):hrs.pop();m=ms[Math.floor(Math.random()*ms.length)];t=timeText(h,m)}while(t===prev);prev=t;
+  const alt=mix(!lv?[...new Set([h%12+1,(h+10)%12+1,12,(h+1)%12+1])].filter(x=>x!==h).map(x=>timeText(x,0)):[timeText(h,ms.find(x=>x!==m)),timeText(h%12+1,m),timeText((h+10)%12+1,m),timeText(h%12+1,ms.find(x=>x!==m))].filter(x=>x!==t)).slice(0,2),o=mix([t].concat(alt)).map(x=>({t:x}));
   g.html(ask("What time is it, Fox?")+foxClock(h,m)+`<div class="opts"></div><div class="path">${svg("elephant","me")}${svg("fox","fx")}</div>`);
   const q=()=>g.say("What time is it, Fox?");g.$("#ask").onclick=q;if(!g.log.length)g.later(q,250);
   const me=g.$(".me"),place=()=>me.style.left=pos/GOAL*84+"%";me.style.left=Math.max(0,g.was===undefined?pos:g.was)/GOAL*84+"%";g.was=pos;me.getBoundingClientRect();place();
