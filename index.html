@@ -754,17 +754,11 @@ svg{display:block}[hidden]{display:none!important}
  .az-status{font-size:1.6rem}
 }
 /* Countdown board and the Tools category */
-@media(min-width:761px){.kinds{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1040px){
  .kinds button{flex-direction:column;gap:.25rem;font-size:1.03rem;min-height:4.35rem}
 }
-@media(max-width:760px){
- .kinds{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- .kinds button:first-child{grid-row:span 2;flex-direction:column!important}
-}
 @media(max-width:520px){
  .kinds button{flex-direction:column!important;min-width:0;font-size:clamp(.72rem,3.4vw,.92rem);padding:.3rem 0}
- .kinds button:first-child svg{width:2rem;height:2rem}
 }
 .et-mode{background:linear-gradient(#FFAB9B,#FFD39D 33%,#FFECA3 63%,#FFE59C 86%)}
 .et-mode::before{background:radial-gradient(ellipse at 33% 48%,#FFFFCD,#FFEFAC88 34%,transparent 69%);-webkit-mask-image:none;mask-image:none}
@@ -938,7 +932,7 @@ svg{display:block}[hidden]{display:none!important}
    url: "#word-pop" and friends open an activity inside this page.
         For a new one use "/games/my-game/" or "https://...".
         Leave it "" and Phil says he is still building it.
-   type: game | number | song | story | make | tool      grades: any of 2, 3, 4
+   type: game | song | story | make | tool      grades: any of 2, 3, 4
    art:  a drawing from ART below, or a picture path like "img/duck.png"
 ------------------------------------------------------------------- */
 const CARDS=[
@@ -946,12 +940,12 @@ const CARDS=[
  {title:"What Lesson Is It?",tr:"Ders adlarını öğren, programı doldur.",type:"game",grades:[2,3],color:"#A5EBBE",art:"lessons",url:"#school-lessons"},
  {title:"Alphabet Splash",tr:"Dinle, duyduğun harfe dokun.",type:"game",grades:[2,3,4],color:"#91E0FA",art:"alphabet",url:"#alphabet"},
  {title:"Egg Timer",tr:"Süreyi ayarla, ejderha yumurtadan çıksın!",type:"tool",grades:[2,3,4],color:"#FFCB91",art:"egg",url:"#egg-timer"},
- {title:"Sleepy Sheep",tr:"Koyunları say ve yatır.",type:"number",grades:[2,3],color:"#B8A8FF",art:"sheepy",url:"#sleepy-sheep"},
- {title:"Cookie Jar",tr:"Sayıyı dinle, kurabiyeyi bul.",type:"number",grades:[2,3],color:"#FFC98A",art:"cookies",url:"#cookie-jar"},
- {title:"Cosy Scarf",tr:"Eksik sayıyı ör, hayvanı ısıt.",type:"number",grades:[2,3],color:"#FFA9B8",art:"scarf",url:"#cosy-scarf"},
- {title:"Star Pictures",tr:"Yıldızları sırayla birleştir.",type:"number",grades:[2,3],color:"#8E9DF5",art:"stars",url:"#star-pictures"},
- {title:"Night Post",tr:"Sayıyı oku, mektubu götür.",type:"number",grades:[2,3],color:"#9BE0CC",art:"post",url:"#night-post"},
- {title:"Number Blanket",tr:"Sayılara dokun, fareyi bul.",type:"number",grades:[2,3],color:"#FFDF7A",art:"blanket",url:"#number-blanket"},
+ {title:"Sleepy Sheep",tr:"Koyunları say ve yatır.",type:"game",grades:[2,3],color:"#B8A8FF",art:"sheepy",url:"#sleepy-sheep"},
+ {title:"Cookie Jar",tr:"Sayıyı dinle, kurabiyeyi bul.",type:"game",grades:[2,3],color:"#FFC98A",art:"cookies",url:"#cookie-jar"},
+ {title:"Cosy Scarf",tr:"Eksik sayıyı ör, hayvanı ısıt.",type:"game",grades:[2,3],color:"#FFA9B8",art:"scarf",url:"#cosy-scarf"},
+ {title:"Star Pictures",tr:"Yıldızları sırayla birleştir.",type:"game",grades:[2,3],color:"#8E9DF5",art:"stars",url:"#star-pictures"},
+ {title:"Night Post",tr:"Sayıyı oku, mektubu götür.",type:"game",grades:[2,3],color:"#9BE0CC",art:"post",url:"#night-post"},
+ {title:"Number Blanket",tr:"Sayılara dokun, fareyi bul.",type:"game",grades:[2,3],color:"#FFDF7A",art:"blanket",url:"#number-blanket"},
  {title:"Word Pop",tr:"Kelimeyi duy, doğru baloncuğu patlat.",type:"game",grades:[2,3],color:"#FFA6C9",art:"pop",url:"#word-pop"},
  {title:"The Cat Who Said Moo",tr:"Bir kedi neden “möö” der?",type:"story",grades:[2,3],color:"#FFC62B",art:"moo",url:"#cat-moo"},
  {title:"Sock Match",tr:"Kelimelerin çiftini bul.",type:"game",grades:[2],color:"#A9D3FF",art:"socks",url:"#sock-match"},
@@ -1053,14 +1047,13 @@ weather:`<circle cx="120" cy="88" r="74" fill="#fff"/><path d="M120 88V20a68 68 
 const KIND={
  all:["All",`<circle cx="11" cy="20" r="8" fill="#fff"/><circle cx="23" cy="11" r="6" fill="#4C6EF5"/><circle cx="24" cy="25" r="4.5" fill="#FF5A4E"/>`],
  game:["Games",`<path d="M9 9h14q7 0 7 11 0 7-4 7t-6-6h-8q-2 6-6 6t-4-7Q2 9 9 9z" fill="#FF5A4E"/><path d="M10 12v7M6.500 15.500h7" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><circle cx="21" cy="17" r="1.900" fill="#fff"/><circle cx="24.500" cy="13.500" r="1.900" fill="#fff"/>`],
- number:["Numbers",`<rect x="1" y="12" width="14" height="17" rx="4" fill="#FF5A4E"/><rect x="17" y="12" width="14" height="17" rx="4" fill="#4C6EF5"/><rect x="9" y="1" width="14" height="13" rx="4" fill="#2FB56B"/><g fill="#fff" font-family="DynaPuff,sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text x="8" y="25">2</text><text x="24" y="25">3</text><text x="16" y="12">1</text></g>`],
  song:["Songs",`<path d="M11 6l17-3v20h-4V9l-9 2v14h-4z" fill="#4C6EF5"/><ellipse cx="10" cy="25" rx="5.500" ry="4.200" fill="#4C6EF5"/><ellipse cx="23" cy="23" rx="5.500" ry="4.200" fill="#4C6EF5"/>`],
  story:["Stories",`<path d="M16 9Q9 3 2 6v19q8-3 14 2 6-5 14-2V6q-7-3-14 3z" fill="#fff" stroke="#C2307A" stroke-width="2.800" stroke-linejoin="round"/><path d="M16 9v18" stroke="#C2307A" stroke-width="2.800"/>`],
  make:["Make",`<path d="M5 3l14 18M27 3L13 21" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M5 3l14 18M27 3L13 21" stroke="#0E8F5B" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="25" r="4.500" fill="none" stroke="#0E8F5B" stroke-width="3.200"/><circle cx="22" cy="25" r="4.500" fill="none" stroke="#0E8F5B" stroke-width="3.200"/>`],
  tool:["Tools",`<g transform="translate(16 17) scale(.288)"><use href="#etClock"/></g>`]
 };
-const ONE={game:"Game",tool:"Tool",number:"Numbers",song:"Song",story:"Story",make:"Make"};
-const HASH={games:"game",tools:"tool",numbers:"number",songs:"song",stories:"story",make:"make"};
+const ONE={game:"Game",tool:"Tool",song:"Song",story:"Story",make:"Make"};
+const HASH={games:"game",tools:"tool",songs:"song",stories:"story",make:"make",numbers:"game"}; // Old #numbers links open Games.
 const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const dark=c=>{const n=parseInt(c.slice(1),16);return "rgb("+[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(v*.56+[37,22,74][i]*.12)).join(",")+")"};
@@ -1110,7 +1103,7 @@ $("grades").insertAdjacentHTML("beforeend",[0,2,3,4].map(g=>`<button data-g="${g
 const artOf=c=>ART[c.art]||RAS["art-"+c.art]?`<svg class="art" viewBox="0 0 240 160" aria-hidden="true">${RAS["art-"+c.art]?`<image href="${RAS["art-"+c.art]}" x="-12" y="-14" width="264" height="190"/>`:ART[c.art]}</svg>`:`<img class="art" src="${esc(c.art)}" alt="" style="object-fit:cover;display:block">`;
 $("cards").innerHTML=CARDS.map((c,i)=>`<li data-i="${i}" style="--c:${esc(c.color)};--d:${dark(c.color)}"><${c.url?`a href="${esc(c.url)}"`:"button"} class="card" data-i="${i}">${artOf(c)}<div class="txt"><h3>${esc(c.title)}</h3><p class="sub" lang="tr">${esc(c.tr)}</p><p class="meta">${icon(c.type)}<span>${ONE[c.type]}, grade${c.grades.length>1?"s "+c.grades[0]+"–"+c.grades[c.grades.length-1]:" "+c.grades[0]}</span></p></div></${c.url?"a":"button"}></li>`).join("");
 function show(move){
- let n=0;for(const li of $("cards").children){const c=CARDS[li.dataset.i],on=(kind==="all"||c.type===kind||(kind==="game"&&c.type==="number"))&&(!grade||c.grades.includes(grade));li.hidden=!on;li.classList.remove("in");if(on&&move){li.getBoundingClientRect();li.style.animationDelay=Math.min(n,8)*.035+"s";li.classList.add("in")}n+=on}
+ let n=0;for(const li of $("cards").children){const c=CARDS[li.dataset.i],on=(kind==="all"||c.type===kind)&&(!grade||c.grades.includes(grade));li.hidden=!on;li.classList.remove("in");if(on&&move){li.getBoundingClientRect();li.style.animationDelay=Math.min(n,8)*.035+"s";li.classList.add("in")}n+=on}
  $("none").hidden=n>0;
  for(const b of $("kinds").children)b.setAttribute("aria-pressed",b.dataset.k===kind);
  for(const b of $("grades").querySelectorAll("button"))b.setAttribute("aria-pressed",+b.dataset.g===grade);
