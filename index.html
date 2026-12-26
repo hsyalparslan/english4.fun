@@ -889,6 +889,68 @@ svg{display:block}[hidden]{display:none!important}
 @keyframes et-grab{from{transform:translateY(22px) scale(.82);opacity:0}to{transform:none;opacity:1}}
 @keyframes et-bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-5px)}}
 @keyframes et-flutter{to{transform:rotate(12deg)}}
+/* Popcorn Machine: a private, local classroom name picker. */
+.pm-mode{background:radial-gradient(ellipse at 32% 40%,#FFF6D0 0,#FFD98B 50%,#FFA4A8 100%)}
+.pm-mode .stg{overflow:auto;align-items:stretch;justify-content:flex-start;padding:0 clamp(.75rem,2.5vw,2rem) 1rem}
+.pm-mode .pbar{gap:.6rem}
+.pm-main{width:min(100%,1320px);margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(.8rem,3vw,2.5rem);align-items:center;min-height:0;position:relative}
+.pm-machine{text-align:center;min-width:0;position:relative}
+.pm-illustration{position:relative;width:min(100%,630px);margin:0 auto;aspect-ratio:240/160;filter:drop-shadow(0 .5rem .25rem #8A3D442A)}
+.pm-illustration>svg{display:block;width:100%;height:100%;overflow:visible}
+.pm-kernels{position:absolute;left:24.8%;right:24.8%;top:35.5%;bottom:26%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px;overflow:hidden;padding:5px}
+.pm-kernel{display:inline-grid;place-items:center;max-width:94%;padding:.35em .65em;background:radial-gradient(circle at 38% 15%,#FFFDF2,#FFF2A8 74%,#F8CB68);border-radius:44% 51% 41% 46%;box-shadow:inset 0 2px #FFFFFFB5,0 2px #C78A3570;font:700 clamp(.62rem,1.4vw,1.06rem)/1.1 var(--read);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:none}
+.pm-kernels[data-popping="true"] .pm-kernel{animation:pm-bounce .36s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-48ms)}
+@keyframes pm-bounce{from{transform:translateY(6px) rotate(-5deg)}to{transform:translateY(-12px) rotate(8deg)}}
+.pm-result{min-height:clamp(6rem,15vh,12rem);width:96%;margin:.3rem auto 0;padding:.5rem .6rem .8rem;border-radius:2.2rem;background:#FFF9E7;border:3px solid white;box-shadow:0 .35rem 0 #DB9A6B,0 .7rem 1.2rem #7D3A3422;display:grid;place-items:center;align-content:center;gap:.2rem}
+.pm-result small{font:700 clamp(.82rem,1.5vw,1.15rem)/1.2 var(--read);color:#673451}
+.pm-result strong{font:700 clamp(2rem,5.4vw,5rem)/1.11 var(--puff);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.pm-result[data-winner="true"]{background:linear-gradient(#FFFBDF,#FFE086);border-color:#FFF9E7}
+.pm-result[data-winner="true"] strong{animation:pm-winner .5s cubic-bezier(.16,1.35,.4,1)}
+@keyframes pm-winner{from{transform:scale(.48);opacity:.3}to{transform:scale(1);opacity:1}}
+.pm-fly{position:absolute;left:50%;top:49%;z-index:2;max-width:90%;pointer-events:none;font:700 clamp(.95rem,2.4vw,1.6rem)/1.2 var(--puff);padding:.65em 1.1em;background:radial-gradient(circle at 35% 15%,#FFFDF6,#FFE787 75%,#F1B74C);border:2px solid #FFF9DF;border-radius:46% 51% 43% 49%;box-shadow:0 .32rem #C18745;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pm-fly .68s cubic-bezier(.18,.72,.36,1) forwards}
+@keyframes pm-fly{0%{transform:translate(-50%,-50%) scale(.55);opacity:1}40%{transform:translate(-50%,-130%) scale(1.24) rotate(-7deg);opacity:1}100%{transform:translate(-50%,220%) scale(1.5);opacity:0}}
+
+.pm-panel{background:#FFFCF0;border:3px solid #fff;border-radius:2rem;padding:clamp(.75rem,2vw,1.5rem);box-shadow:0 .4rem 0 #DF9A67,0 .85rem 1.4rem #7D3A3422;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.pm-mode .pm-panel h3{font-size:clamp(1.35rem,2.4vw,2rem);text-align:left}
+.pm-panel p{font-size:.9rem;line-height:1.3}
+.pm-panel textarea,.pm-panel input,.pm-panel select{font:600 1rem/1.4 var(--read);color:var(--ink);border:2px solid #D8BDEF;border-radius:.9rem;background:white;padding:.55rem .7rem;max-width:100%;min-width:0;user-select:text;-webkit-user-select:text}
+.pm-panel textarea{width:100%;resize:vertical;min-height:5rem;max-height:12rem}
+.pm-panel label{font-weight:700}
+.pm-panel .btn{font-size:clamp(.83rem,1.6vw,1.15rem);min-height:44px;padding:.4rem .8rem;white-space:normal}
+.pm-panel button:disabled{opacity:.46;cursor:default;transform:none}
+.pm-setup,.pm-draw{display:flex;flex-direction:column;gap:.65rem}
+.pm-panel [hidden]{display:none!important}
+.pm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center}
+.pm-stats div{padding:.45rem .2rem;background:#F2E8FC;border-radius:.85rem;font-size:.78rem}
+.pm-stats b{display:block;font:700 clamp(1.2rem,3vw,1.8rem)/1.2 var(--puff)}
+.pm-stats div:first-child{background:#DDF8DB}.pm-stats div:nth-child(2){background:#FFE4AA}
+.pm-main .pm-pop{font-size:clamp(1.35rem,3vw,2.2rem);min-height:clamp(58px,9vh,90px);background:linear-gradient(#FF8F78,#E6454B);box-shadow:inset 0 .12rem #FFC6A5,0 .36rem 0 #A52C40,0 .6rem .8rem #A52C4030;color:white;text-shadow:0 .05em #9D2F3A}
+.pm-main .pm-pop:active:not(:disabled){transform:translateY(.2rem)}
+.pm-roster{max-height:clamp(5.5rem,22vh,13rem);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding:.2rem;overscroll-behavior:contain}
+.pm-person{display:flex;align-items:center;gap:.4rem;background:#F4E9FD;border-radius:.7rem;padding:.36rem;min-width:0;font-size:.88rem}
+.pm-person input{width:1.15rem;height:1.15rem;accent-color:#6335A4;flex:none;margin:0}
+.pm-person span{overflow-wrap:anywhere;min-width:0}
+.pm-person[data-state="picked"]{background:#E3F5DE}.pm-person[data-state="absent"]{opacity:.55}
+.pm-saved{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:center}
+.pm-save-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+.pm-settings{font-size:.83rem;border-top:1px dashed #D7BBA8;padding-top:.65rem}
+.pm-settings summary{cursor:pointer;font-weight:700}
+.pm-settings .pm-saved,.pm-settings .pm-save-row{margin-top:.55rem}
+.pm-msg{min-height:1.2em;color:#85415C}
+.pm-note{color:#68495C}
+.pm-mode #pm-full{flex:none}
+@media(max-width:720px),(max-aspect-ratio:10/9){
+ .pm-main{grid-template-columns:minmax(0,1fr);gap:1rem;max-width:580px;align-items:start;margin:0 auto}
+ .pm-illustration{width:min(80%,420px)}
+ .pm-kernel{font-size:clamp(.6rem,2.7vw,.88rem)}
+ .pm-result{min-height:5.5rem}.pm-result strong{font-size:clamp(1.85rem,8vw,3.8rem)}
+ .pm-panel{padding:.85rem;gap:.5rem}
+ .pm-roster{max-height:11rem}
+ .pm-panel .btn{font-size:.98rem}
+ .pm-mode .pbar h2{font-size:clamp(.92rem,4vw,1.35rem)}
+}
+@media(prefers-reduced-motion:reduce){.pm-kernels[data-popping="true"] .pm-kernel,.pm-result[data-winner="true"] strong{animation:none}}
+
 
 </style>
 <div class="trip" id="trip" role="dialog" aria-modal="true" aria-labelledby="tripT" hidden>
@@ -940,6 +1002,7 @@ const CARDS=[
  {title:"What Lesson Is It?",tr:"Ders adlarını öğren, programı doldur.",type:"game",grades:[2,3],color:"#A5EBBE",art:"lessons",url:"#school-lessons"},
  {title:"Alphabet Splash",tr:"Dinle, duyduğun harfe dokun.",type:"game",grades:[2,3,4],color:"#91E0FA",art:"alphabet",url:"#alphabet"},
  {title:"Egg Timer",tr:"Süreyi ayarla, ejderha yumurtadan çıksın!",type:"tool",grades:[2,3,4],color:"#FFCB91",art:"egg",url:"#egg-timer"},
+ {title:"Popcorn Machine",tr:"Mısırları patlat, sıradaki ismi seç!",type:"tool",grades:[2,3,4],color:"#FFD391",art:"popcorn",url:"#popcorn-machine"},
  {title:"Sleepy Sheep",tr:"Koyunları say ve yatır.",type:"game",grades:[2,3],color:"#B8A8FF",art:"sheepy",url:"#sleepy-sheep"},
  {title:"Cookie Jar",tr:"Sayıyı dinle, kurabiyeyi bul.",type:"game",grades:[2,3],color:"#FFC98A",art:"cookies",url:"#cookie-jar"},
  {title:"Cosy Scarf",tr:"Eksik sayıyı ör, hayvanı ısıt.",type:"game",grades:[2,3],color:"#FFA9B8",art:"scarf",url:"#cosy-scarf"},
@@ -1013,6 +1076,29 @@ const T=(x,y,s,t,f="#fff",r=0)=>`<text x="${x}" y="${y}" text-anchor="middle" fo
 const wheel=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${I}"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="#FFC62B"/>`;
 const sock=(x,c,d)=>`<g transform="translate(${x} 36)"><path d="M0 0h34v46q0 8 8 12l14 7q12 8 2 20-5 5-14 3L12 79Q0 74 0 60z" fill="${c}"/><path d="M0 0h34v13H0z" fill="#fff"/>${d}<rect x="12" y="-14" width="9" height="22" rx="4" fill="#FF7A2F"/></g>`;
 const ART={
+popcorn:`<g>
+ <ellipse cx="122" cy="151" rx="91" ry="8" fill="#A84B532C"/>
+ <rect x="55" y="19" width="130" height="120" rx="13" fill="#963B4B"/>
+ <rect x="51" y="23" width="128" height="111" rx="12" fill="#F25B59"/>
+ <rect x="58" y="38" width="114" height="83" rx="6" fill="#A7ECEC" stroke="#FFF7D6" stroke-width="4"/>
+ <path d="M61 42h107v76H61z" fill="#FFF9D9" opacity=".72"/>
+ <path d="M62 42h15l-15 55zm93 0h13v36l-13-11z" fill="#fff" opacity=".7"/>
+ <path d="M52 125h123l12 17q3 8-7 8H48q-8 0-6-7z" fill="#B8324B"/>
+ <path d="M49 126h132l6 13H43z" fill="#FF7469"/>
+ <rect x="56" y="127" width="112" height="12" rx="5" fill="#FFF2C5"/>
+ <path d="M46 29q-4-8 3-14L62 5h115l13 10q8 7 3 14z" fill="#B8314C"/>
+ <path d="M48 24 64 7h111l17 17z" fill="#FF7667"/>
+ <rect x="44" y="22" width="153" height="17" rx="7" fill="#F04C54"/>
+ <rect x="74" y="7" width="93" height="24" rx="10" fill="#FFF0A2" stroke="#E79D44" stroke-width="2"/>
+ <text x="120" y="24" text-anchor="middle" fill="#AD3550" font-family="DynaPuff,sans-serif" font-size="15" font-weight="700">POP!</text>
+ <path d="M51 41h6v81h-6zm130 0h6v80h-6z" fill="#D43E4C"/>
+ <circle cx="182" cy="132" r="5" fill="#3CB595" stroke="#FFF2B0" stroke-width="2"/>
+ <g fill="#FFE89B" stroke="#F1BC58" stroke-width="1.2">
+  ${[[68,105],[83,114],[98,112],[116,116],[137,113],[153,111],[166,104],[73,96],[158,95]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cx="-4" cy="0" r="5"/><circle cx="3" cy="-3" r="6"/><circle cx="6" cy="3" r="5"/><circle cy="4" r="5"/></g>`).join("")}
+ </g>
+ <g transform="translate(25 70) rotate(-19)"><path d="M-11 0h22l-3 24h-16z" fill="#FFF6D3"/><path d="M-11 3h5l2 21h-4zm11-3h5L4 24H0z" fill="#FF615B"/><g fill="#FFE89B" stroke="#EDB846" stroke-width="1"><circle cy="-3" r="7"/><circle cx="-7" cy="-4" r="6"/><circle cx="7" cy="-5" r="6"/><circle cx="2" cy="-10" r="7"/></g></g>
+ <g transform="translate(211 49) rotate(18)" fill="#FFE89B" stroke="#F1BC58"><circle cx="-4" cy="0" r="6"/><circle cx="3" cy="-4" r="7"/><circle cx="8" cy="3" r="6"/><circle cy="6" r="6"/></g>
+ </g>`,
 egg:`<g transform="translate(17 -20) scale(.343)" style="filter:drop-shadow(0 6px 4px #51255444)">
  <use href="#etNestBack"/><use href="#etRest"/><use href="#etNestFront"/>
  <use href="#etClock" transform="translate(493 386) rotate(13) scale(1.88)"/>
@@ -1292,7 +1378,7 @@ const others=()=>[document.querySelector("header.hero"),$("pool"),document.query
 function openApp(id){
  if(now){now.live=false;now.stop()}
  const card=CARDS.find(c=>c.url==="#"+id);if(!card||!APPS[id])return false;
- play.classList.toggle("az-mode",id==="alphabet");play.classList.toggle("et-mode",id==="egg-timer");play.style.setProperty("--c",card.color);play.hidden=false;$("ptitle").textContent=card.title;sc.innerHTML="";stg.innerHTML="";
+ play.classList.toggle("az-mode",id==="alphabet");play.classList.toggle("et-mode",id==="egg-timer");play.classList.toggle("pm-mode",id==="popcorn-machine");play.style.setProperty("--c",card.color);play.hidden=false;$("ptitle").textContent=card.title;sc.innerHTML="";stg.innerHTML="";
  document.documentElement.style.overflow="hidden";others().forEach(e=>{e.inert=true});
  now=new Game(id,card);measure();APPS[id](now);$("pback").focus({preventScroll:true});return true}
 function shut(){if(!now)return;now.live=false;now.stop();const id=now.id;now=null;play.hidden=true;document.documentElement.style.fontSize="";stg.innerHTML="";document.documentElement.style.overflow="";others().forEach(e=>{e.inert=false});if(window.speechSynthesis)speechSynthesis.cancel();const el=document.querySelector(`.card[href="#${id}"]`);if(el)el.focus({preventScroll:true})}
@@ -1307,6 +1393,121 @@ function choose(g,box,opts,right,done){let miss=0;box.innerHTML=opts.map(o=>`<bu
 
 /* ==================== the activities ==================== */
 const APPS={};
+
+/* Popcorn Machine – names are kept in this session unless a teacher explicitly saves a class. */
+APPS["popcorn-machine"]=g=>{
+ const key="e4f-popcorn-classes-v1";
+ const readSaved=()=>{try{const entries=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(entries)?entries.filter(x=>x&&typeof x.label==="string"&&Array.isArray(x.names)&&x.names.every(n=>typeof n==="string")):[]}catch(e){return []}};
+ let saved=readSaved(),roster=[],picked=[],absent=new Set(),busy=false,phase="setup";
+ g.html(`<div class="pm-main">
+   <section class="pm-machine" aria-label="Popcorn machine">
+     <div class="pm-illustration"><svg viewBox="0 0 240 160" aria-hidden="true">${ART.popcorn}</svg><div class="pm-kernels" aria-hidden="true" data-popping="false"></div></div>
+     <div class="pm-result" data-winner="false"><small id="pm-result-label">Who will pop?</small><strong id="pm-winner" role="status" aria-live="polite" aria-atomic="true">Ready?</strong></div>
+   </section>
+   <section class="pm-panel">
+    <div class="pm-setup">
+     <h3>Add your class</h3><p lang="tr">Her satıra bir isim veya baş harf yaz. Aynı isimler varsa ayırt etmek için soyadı baş harfi ekle.</p>
+     <label for="pm-names">Names / İsimler</label>
+     <textarea id="pm-names" rows="5" placeholder="Ada&#10;Deniz&#10;Ece" spellcheck="false" autocomplete="off"></textarea>
+     <button class="btn dark pm-start">Start drawing</button>
+     <p class="pm-note" lang="tr">İsimler varsayılan olarak yalnızca bu oturumda kalır. Ortak tahtada isim yerine baş harf kullanabilirsin.</p>
+    </div>
+    <div class="pm-draw" hidden>
+     <div class="pm-stats"><div><b id="pm-left">0</b>Remaining</div><div><b id="pm-done">0</b>Picked</div><div><b id="pm-absent">0</b>Absent</div></div>
+     <button class="btn pm-pop">Pop a name!</button>
+     <div class="row"><button class="btn pm-reset">Reset round</button><button class="btn pm-edit">Edit names</button><button class="btn pm-clear">Clear list</button></div>
+     <p class="pm-note" lang="tr">Gelmemiş öğrencilerin işaretini kaldır. Her öğrenci bir kez seçilir.</p>
+     <div class="pm-roster" role="group" aria-label="Mark pupils present"></div>
+    </div>
+    <p class="pm-msg" role="status" aria-live="polite" lang="tr"></p>
+    <details class="pm-settings"><summary>Class lists / Bu cihazdaki listeler (isteğe bağlı)</summary>
+      <p class="pm-note" lang="tr">Yalnızca kişisel veya güvenilir bir cihazda kaydet. Kaydedilen listeler bu tarayıcıda kalır; internete gönderilmez.</p>
+      <div class="pm-saved"><select class="pm-select" aria-label="Saved class"></select><button class="btn pm-load">Load</button></div>
+      <div class="pm-save-row"><input class="pm-class" maxlength="48" aria-label="Class label" placeholder="2/A"><button class="btn pm-save">Save list</button></div>
+      <div class="row" style="margin-top:.5rem"><button class="btn pm-delete">Delete saved list</button><button class="btn pm-delete-all">Delete all saved lists</button></div>
+    </details>
+   </section>
+ </div>`);
+ const main=g.$(".pm-main"),form=g.$(".pm-setup"),draw=g.$(".pm-draw"),names=g.$("#pm-names"),msg=g.$(".pm-msg"),kernels=g.$(".pm-kernels"),result=g.$(".pm-result"),winner=g.$("#pm-winner"),label=g.$("#pm-result-label"),pop=g.$(".pm-pop"),list=g.$(".pm-roster"),select=g.$(".pm-select"),className=g.$(".pm-class");
+ const settings=g.$(".pm-settings");
+ const say=t=>{msg.textContent=t};
+ const parse=()=>{
+  const entries=names.value.split(/\r?\n/).map(n=>n.trim()).filter(Boolean);
+  const found=new Set(),dupes=new Set();
+  for(const n of entries){const k=n.normalize("NFC").toLocaleLowerCase("tr-TR");if(found.has(k))dupes.add(n);found.add(k)}
+  if(!entries.length){say("En az bir isim yaz.");return null}
+  if(dupes.size){say("Aynı isimler için farklı bir baş harf ekle: "+[...dupes].join(", "));return null}
+  if(entries.length>150||entries.some(n=>n.length>80)){say("En fazla 150 isim; her isim en fazla 80 karakter.");return null}
+  return entries
+ };
+ const remaining=()=>roster.filter(n=>!absent.has(n)&&!picked.includes(n));
+ const showResult=(name="Ready?",won=false,subtitle="Who will pop?")=>{winner.textContent=name;label.textContent=subtitle;result.dataset.winner=String(won)};
+ function paintKernels(){
+  const pool=remaining(),visible=pool.length>12?mix(pool).slice(0,12):pool;
+  kernels.replaceChildren();
+  visible.forEach((n,i)=>{const e=document.createElement("span");e.className="pm-kernel";e.textContent=n;e.style.setProperty("--k",i);kernels.append(e)});
+  if(pool.length>12){const e=document.createElement("span");e.className="pm-kernel";e.textContent="+"+(pool.length-12);kernels.append(e)}
+ }
+ function sync(){
+  g.$("#pm-left").textContent=remaining().length;g.$("#pm-done").textContent=picked.length;g.$("#pm-absent").textContent=absent.size;
+  pop.disabled=busy||!remaining().length;
+  pop.textContent=busy?"Popping…":remaining().length?"Pop a name!":"Round complete!";
+  g.$$(".pm-reset,.pm-edit,.pm-clear,.pm-load,.pm-save,.pm-delete,.pm-delete-all").forEach(b=>b.disabled=busy);
+  list.querySelectorAll("input").forEach(e=>e.disabled=busy);
+  paintKernels();
+ }
+ function renderRoster(){
+  list.replaceChildren();
+  roster.forEach(n=>{
+   const row=document.createElement("label"),check=document.createElement("input"),text=document.createElement("span");
+   row.className="pm-person";row.dataset.state=absent.has(n)?"absent":picked.includes(n)?"picked":"present";
+   check.type="checkbox";check.checked=!absent.has(n);check.setAttribute("aria-label",n+" present");
+   text.textContent=(picked.includes(n)?"✓ ":"")+n;
+   check.onchange=()=>{if(check.checked)absent.delete(n);else absent.add(n);row.dataset.state=absent.has(n)?"absent":picked.includes(n)?"picked":"present";sync();say("")};
+   row.append(check,text);list.append(row)
+  });
+  sync()
+ }
+ function start(entries){
+  roster=entries.slice();picked=[];absent=new Set();phase="draw";form.hidden=true;draw.hidden=false;settings.open=false;showResult();say("");renderRoster();pop.focus({preventScroll:true})
+ }
+ g.$(".pm-start").onclick=()=>{const entries=parse();if(entries)start(entries)};
+ pop.onclick=()=>{
+  if(busy)return;const pool=remaining();if(!pool.length)return;
+  const chosen=pool[Math.floor(Math.random()*pool.length)];
+  busy=true;result.dataset.winner="false";label.textContent="Pop, pop, pop!";winner.textContent="…";kernels.dataset.popping="true";sync();blip(340,680,.12);
+  if(!calm.matches){for(let i=0;i<5;i++)g.later(()=>blip(450+i*65,760+i*80,.08),160+i*185)}
+  g.later(()=>{
+   picked.push(chosen);busy=false;kernels.dataset.popping="false";showResult(chosen,true,"It's your turn!");renderRoster();burst(result,18);yay();
+   if(!calm.matches){const flying=document.createElement("span");flying.className="pm-fly";flying.textContent=chosen;flying.setAttribute("aria-hidden","true");g.$(".pm-illustration").append(flying);g.later(()=>flying.remove(),720)}
+   say(remaining().length?"":"Herkesin sırası tamamlandı. Yeni tur için Reset round.")
+  },calm.matches?50:1100)
+ };
+ g.$(".pm-reset").onclick=()=>{picked=[];showResult();renderRoster();say("Yeni tur başladı. Devamsızlık işaretleri korundu.")};
+ g.$(".pm-edit").onclick=()=>{names.value=roster.join("\n");phase="setup";form.hidden=false;draw.hidden=true;say("Listeyi düzenleyip yeni tur başlatabilirsin.");names.focus()};
+ g.$(".pm-clear").onclick=()=>{roster=[];picked=[];absent.clear();names.value="";phase="setup";form.hidden=false;draw.hidden=true;showResult();paintKernels();say("Oturum listesi temizlendi.");names.focus()};
+ function persist(next){try{localStorage.setItem(key,JSON.stringify(next));saved=next;return true}catch(e){say("Bu tarayıcı listeleri kaydetmeye izin vermiyor.");return false}}
+ function renderSaved(){
+  const value=select.value;select.replaceChildren(new Option("Saved classes…",""));
+  saved.forEach((item,i)=>select.add(new Option(item.label,String(i))));
+  if(value&&saved[Number(value)])select.value=value
+ }
+ g.$(".pm-save").onclick=()=>{
+  if(busy)return;const n=className.value.trim(),entries=phase==="setup"?parse():roster.slice();
+  if(!entries||!entries.length)return;if(!n){say("Sınıf listesine bir ad ver.");className.focus();return}
+  const old=saved.findIndex(x=>x.label===n);let next=saved.slice();
+  if(old!==-1){if(!confirm(n+" kayıtlı listesinin üzerine yazılsın mı?"))return;next[old]={label:n,names:entries}}else next.push({label:n,names:entries});
+  if(persist(next)){renderSaved();select.value=String(old!==-1?old:saved.length-1);say("Liste bu cihazda kaydedildi.")}
+ };
+ g.$(".pm-load").onclick=()=>{if(busy||select.value===""){say("Önce kayıtlı bir sınıf seç.");return}const x=saved[Number(select.value)];if(!x)return;if(roster.length&&phase==="draw"&&!confirm("Mevcut tur kapatılsın mı?"))return;names.value=x.names.join("\n");className.value=x.label;roster=[];picked=[];absent=new Set();phase="setup";form.hidden=false;draw.hidden=true;showResult();paintKernels();say("Liste yüklendi. Start drawing düğmesine dokun.");names.focus()};
+ g.$(".pm-delete").onclick=()=>{if(busy||select.value===""){say("Önce silinecek sınıfı seç.");return}const idx=Number(select.value);if(saved[idx]&&confirm("Bu cihazdaki kayıtlı liste silinsin mi?")&&persist(saved.filter((_,i)=>i!==idx))){renderSaved();select.value="";say("Kayıtlı liste silindi.")}};
+ g.$(".pm-delete-all").onclick=()=>{if(busy||!saved.length)return;if(confirm("Bu cihazdaki bütün kayıtlı sınıf listeleri silinsin mi?")){try{localStorage.removeItem(key);saved=[];renderSaved();say("Bütün kayıtlı listeler silindi.")}catch(e){say("Listeler silinemedi.")}}};
+ const full=$("full").cloneNode(true);full.id="pm-full";
+ if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen){play.querySelector(".pbar").insertBefore(full,$("psound"));full.onclick=()=>$("full").click()}
+ g.cleanup=()=>{full.remove();roster=[];picked=[];absent.clear();names.value="";kernels.replaceChildren()};
+ renderSaved();paintKernels()
+};
+
 
 /* Egg Timer. Keep the deadline independent of how often the browser runs timers. */
 APPS["egg-timer"]=g=>{
